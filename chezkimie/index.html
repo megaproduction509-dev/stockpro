@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHEZ KIMIE MULTISERVICES</title>
+<meta name="theme-color" content="#0E0E10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chez Kimie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0E0E10;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#0E0E10;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;background:radial-gradient(420px 320px at 15% 0%,rgba(249,115,22,.28),transparent 60%),radial-gradient(420px 320px at 100% 100%,rgba(249,115,22,.28),transparent 60%),#0E0E10;transition:opacity .35s;z-index:2}
+  #splash img{width:84px;height:84px;border-radius:24px;box-shadow:0 12px 34px rgba(249,115,22,.35)}
+  #splash b{font-size:20px;letter-spacing:-.3px}
+  .bar{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar i{display:block;width:40%;height:100%;background:#F97316;border-radius:4px;animation:l 1.1s ease-in-out infinite}
+  @keyframes l{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+  #aide{display:none;font-size:13px;color:#A1A1AA;text-align:center;max-width:260px;line-height:1.5}
+  #aide a{color:#FDBA74;font-weight:700}
+</style>
+</head><body>
+<div id="splash"><img src="icon-192.png" alt=""><b>CHEZ KIMIE MULTISERVICES</b><div class="bar"><i></i></div>
+  <div id="aide">Le chargement est long ? Vérifiez Internet, ou <a href="https://script.google.com/macros/s/AKfycbz5VRgP_HRSIuweOOlzoMm6ZhUVug0ldozjxG3f2arqty0yxBqJ-gPuSoeIo7_Ueg/exec">ouvrez l'application ici</a>.</div></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbz5VRgP_HRSIuweOOlzoMm6ZhUVug0ldozjxG3f2arqty0yxBqJ-gPuSoeIo7_Ueg/exec" allow="clipboard-write" title="CHEZ KIMIE MULTISERVICES"></iframe>
+<script>
+  var app=document.getElementById('app'), sp=document.getElementById('splash');
+  app.addEventListener('load',function(){ setTimeout(function(){ sp.style.opacity=0; setTimeout(function(){sp.remove();},400); },600); });
+  setTimeout(function(){ var a=document.getElementById('aide'); if(a) a.style.display='block'; },12000);
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
